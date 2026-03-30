@@ -1,0 +1,10 @@
+{
+  "yaml.validate": false,
+  "yaml.schemaStore.enable": false,
+  "yaml.schemaDownload.enable": false,
+  "yaml.schemas": {},
+  "files.associations": {
+    "**/crashloop.yaml": "plaintext",
+    "**/crashloop.yml": "plaintext"
+  }
+}

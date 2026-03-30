@@ -1,0 +1,78 @@
+2026-03-30 11:03:55 [info     ] llm_provider                   model=gemini-2.0-flash provider=gemini
+2026-03-30 11:03:56 [info     ] llm_provider                   model=gemini-2.0-flash provider=gemini
+2026-03-30 11:03:57 [info     ] llm_provider                   model=gemini-2.0-flash provider=gemini
+2026-03-30 11:03:57 [info     ] llm_provider                   model=gemini-2.0-flash provider=gemini
+2026-03-30 11:03:58 [info     ] llm_provider                   model=gemini-2.0-flash provider=gemini
+C:\Users\piyush\Desktop\new nitR\K8sWhisperer-main\K8sWhisperer-main\main.py:52: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\piyush\Desktop\new nitR\K8sWhisperer-main\K8sWhisperer-main\main.py:66: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [17688]
+INFO:     Waiting for application startup.
+2026-03-30T05:33:58.765789Z [info     ] observe_loop_launched          interval_seconds=30
+2026-03-30T05:33:58.765905Z [info     ] observe_loop_started           interval=30
+2026-03-30T05:33:58.765974Z [info     ] observe_cycle_start           
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+2026-03-30T05:33:59.284489Z [info     ] mcp_session_started           
+2026-03-30T05:33:59.284590Z [info     ] mcp_tool_call                  args={} tool=list_all_pods
+INFO:     127.0.0.1:58078 - "POST /dev/test-alert HTTP/1.1" 200 OK
+2026-03-30T05:34:22.292672Z [info     ] agent_run_start                thread_id=test-3dcdeab7
+2026-03-30T05:34:22.297644Z [info     ] classifier_node_start          alert=KubePodCrashLooping
+2026-03-30T05:34:29.289638Z [info     ] mcp_tool_call                  args={'namespace': 'default'} tool=get_pod_status
+2026-03-30T05:34:57.094398Z [error    ] classifier_llm_error           error="Error calling model 'gemini-2.0-flash' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\\nPlease retry in 3.262484123s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '3s'}]}}"
+2026-03-30T05:34:57.096845Z [info     ] diagnose_node_start            kind=crash_loop resource=nginx-deployment-abc123
+2026-03-30T05:34:57.738036Z [info     ] mcp_session_started           
+2026-03-30T05:34:57.738149Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'field_selector': 'involvedObject.name=nginx-deployment-abc123'} tool=get_events
+2026-03-30T05:34:59.299158Z [warning  ] observe_pod_scan_failed        error= namespace=default
+2026-03-30T05:34:59.299715Z [info     ] mcp_tool_call                  args={'namespace': 'kube-system'} tool=get_pod_status
+2026-03-30T05:35:05.739303Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=describe_pod
+2026-03-30T05:35:13.744316Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123', 'tail_lines': 80} tool=get_pod_logs
+2026-03-30T05:35:19.757095Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123', 'tail_lines': 50, 'previous': True} tool=get_pod_logs
+2026-03-30T05:35:25.848378Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:35:25.848625Z [info     ] mcp_session_closed            
+2026-03-30T05:35:29.301978Z [warning  ] observe_pod_scan_failed        error= namespace=kube-system
+2026-03-30T05:35:29.340322Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:35:29.340588Z [info     ] mcp_session_closed            
+2026-03-30T05:35:29.340661Z [info     ] observe_cycle_done             anomalies=0 dispatched=0
+2026-03-30T05:35:40.862334Z [error    ] diagnose_llm_error             error=
+2026-03-30T05:35:40.862465Z [info     ] diagnose_node_done             diagnosis_len=280
+2026-03-30T05:35:40.863081Z [info     ] planner_node_start             kind=crash_loop resource=nginx-deployment-abc123
+2026-03-30T05:35:55.872458Z [error    ] planner_fallback               error=
+2026-03-30T05:35:55.873648Z [info     ] executor_node_step             destructive=False dry_run=False step_id=step_1 tool=describe_pod
+2026-03-30T05:35:56.386867Z [info     ] mcp_session_started           
+2026-03-30T05:35:56.387009Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=describe_pod
+2026-03-30T05:35:59.348063Z [info     ] observe_cycle_start           
+2026-03-30T05:35:59.979867Z [info     ] mcp_session_started           
+2026-03-30T05:35:59.980044Z [info     ] mcp_tool_call                  args={} tool=list_all_pods
+2026-03-30T05:36:26.396732Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:36:26.408089Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:36:26.408297Z [info     ] mcp_session_closed            
+2026-03-30T05:36:26.408401Z [error    ] executor_step_failed           error= step_id=step_1
+2026-03-30T05:36:26.409654Z [info     ] verifier_node_start            resource=nginx-deployment-abc123
+2026-03-30T05:36:26.909746Z [info     ] mcp_session_started           
+2026-03-30T05:36:26.909888Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+2026-03-30T05:36:29.986140Z [info     ] mcp_tool_call                  args={'namespace': 'default'} tool=get_pod_status
+2026-03-30T05:36:56.925861Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:36:56.936116Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:36:56.936253Z [info     ] mcp_session_closed            
+2026-03-30T05:36:56.936307Z [warning  ] verifier_poll_failed           attempt=1 error=
+2026-03-30T05:36:56.936383Z [info     ] verifier_backoff               wait_seconds=20
+2026-03-30T05:36:59.989312Z [warning  ] observe_pod_scan_failed        error= namespace=default
+2026-03-30T05:36:59.989498Z [info     ] mcp_tool_call                  args={'namespace': 'kube-system'} tool=get_pod_status
+2026-03-30T05:37:17.439834Z [info     ] mcp_session_started           
+2026-03-30T05:37:17.439947Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+2026-03-30T05:37:29.995415Z [warning  ] observe_pod_scan_failed        error= namespace=kube-system
+2026-03-30T05:37:30.039165Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:37:30.039465Z [info     ] mcp_session_closed            
+2026-03-30T05:37:30.039579Z [info     ] observe_cycle_done             anomalies=0 dispatched=0

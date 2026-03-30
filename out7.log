@@ -1,0 +1,380 @@
+2026-03-30 11:12:14 [info     ] llm_provider                   model=gemini-1.5-flash-latest provider=gemini
+2026-03-30 11:12:14 [info     ] llm_provider                   model=gemini-1.5-flash-latest provider=gemini
+2026-03-30 11:12:15 [info     ] llm_provider                   model=gemini-1.5-flash-latest provider=gemini
+2026-03-30 11:12:16 [info     ] llm_provider                   model=gemini-1.5-flash-latest provider=gemini
+2026-03-30 11:12:16 [info     ] llm_provider                   model=gemini-1.5-flash-latest provider=gemini
+C:\Users\piyush\Desktop\new nitR\K8sWhisperer-main\K8sWhisperer-main\main.py:52: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\piyush\Desktop\new nitR\K8sWhisperer-main\K8sWhisperer-main\main.py:66: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [15320]
+INFO:     Waiting for application startup.
+2026-03-30T05:42:17.299237Z [info     ] observe_loop_launched          interval_seconds=30
+2026-03-30T05:42:17.299352Z [info     ] observe_loop_started           interval=30
+2026-03-30T05:42:17.299419Z [info     ] observe_cycle_start           
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+2026-03-30T05:42:17.818764Z [info     ] mcp_session_started           
+2026-03-30T05:42:17.818861Z [info     ] mcp_tool_call                  args={} tool=list_all_pods
+INFO:     127.0.0.1:65134 - "POST /dev/test-alert HTTP/1.1" 200 OK
+2026-03-30T05:42:36.456414Z [info     ] agent_run_start                thread_id=test-d00f56ca
+2026-03-30T05:42:36.459386Z [info     ] classifier_node_start          alert=KubePodCrashLooping
+2026-03-30T05:42:36.685822Z [error    ] classifier_llm_error           error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:42:36.687400Z [info     ] diagnose_node_start            kind=crash_loop resource=nginx-deployment-abc123
+2026-03-30T05:42:37.226107Z [info     ] mcp_session_started           
+2026-03-30T05:42:37.226231Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'field_selector': 'involvedObject.name=nginx-deployment-abc123'} tool=get_events
+2026-03-30T05:42:45.229984Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=describe_pod
+2026-03-30T05:42:47.823741Z [info     ] mcp_tool_call                  args={'namespace': 'default'} tool=get_pod_status
+2026-03-30T05:42:53.236512Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123', 'tail_lines': 80} tool=get_pod_logs
+2026-03-30T05:42:59.245542Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123', 'tail_lines': 50, 'previous': True} tool=get_pod_logs
+2026-03-30T05:43:05.322870Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:43:05.323112Z [info     ] mcp_session_closed            
+2026-03-30T05:43:05.794881Z [error    ] diagnose_llm_error             error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:43:05.795022Z [info     ] diagnose_node_done             diagnosis_len=280
+2026-03-30T05:43:05.795568Z [info     ] planner_node_start             kind=crash_loop resource=nginx-deployment-abc123
+2026-03-30T05:43:06.026823Z [error    ] planner_fallback               error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:43:06.027801Z [info     ] executor_node_step             destructive=False dry_run=False step_id=step_1 tool=describe_pod
+2026-03-30T05:43:06.543987Z [info     ] mcp_session_started           
+2026-03-30T05:43:06.544079Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=describe_pod
+2026-03-30T05:43:17.826340Z [warning  ] observe_pod_scan_failed        error= namespace=default
+2026-03-30T05:43:17.826487Z [info     ] mcp_tool_call                  args={'namespace': 'kube-system'} tool=get_pod_status
+2026-03-30T05:43:36.552725Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:43:36.563697Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:43:36.563839Z [info     ] mcp_session_closed            
+2026-03-30T05:43:36.563887Z [error    ] executor_step_failed           error= step_id=step_1
+2026-03-30T05:43:36.564805Z [info     ] verifier_node_start            resource=nginx-deployment-abc123
+2026-03-30T05:43:37.096625Z [info     ] mcp_session_started           
+2026-03-30T05:43:37.096785Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+2026-03-30T05:43:47.827342Z [warning  ] observe_pod_scan_failed        error= namespace=kube-system
+2026-03-30T05:43:47.888828Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:43:47.889055Z [info     ] mcp_session_closed            
+2026-03-30T05:43:47.889110Z [info     ] observe_cycle_done             anomalies=0 dispatched=0
+2026-03-30T05:44:07.106479Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:44:07.117969Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:44:07.118106Z [info     ] mcp_session_closed            
+2026-03-30T05:44:07.118172Z [warning  ] verifier_poll_failed           attempt=1 error=
+2026-03-30T05:44:07.118240Z [info     ] verifier_backoff               wait_seconds=20
+2026-03-30T05:44:17.894712Z [info     ] observe_cycle_start           
+2026-03-30T05:44:18.419660Z [info     ] mcp_session_started           
+2026-03-30T05:44:18.419763Z [info     ] mcp_tool_call                  args={} tool=list_all_pods
+2026-03-30T05:44:27.650280Z [info     ] mcp_session_started           
+2026-03-30T05:44:27.650375Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+2026-03-30T05:44:48.423644Z [info     ] mcp_tool_call                  args={'namespace': 'default'} tool=get_pod_status
+2026-03-30T05:44:57.660714Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:44:57.671721Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:44:57.671877Z [info     ] mcp_session_closed            
+2026-03-30T05:44:57.671928Z [warning  ] verifier_poll_failed           attempt=2 error=
+2026-03-30T05:44:57.671995Z [info     ] verifier_backoff               wait_seconds=20
+2026-03-30T05:45:18.235918Z [info     ] mcp_session_started           
+2026-03-30T05:45:18.236015Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+2026-03-30T05:45:18.429798Z [warning  ] observe_pod_scan_failed        error= namespace=default
+2026-03-30T05:45:18.429945Z [info     ] mcp_tool_call                  args={'namespace': 'kube-system'} tool=get_pod_status
+2026-03-30T05:45:48.251091Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:45:48.263592Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:45:48.263763Z [info     ] mcp_session_closed            
+2026-03-30T05:45:48.263852Z [warning  ] verifier_poll_failed           attempt=3 error=
+2026-03-30T05:45:48.439136Z [warning  ] observe_pod_scan_failed        error= namespace=kube-system
+2026-03-30T05:45:48.491212Z [error    ] verifier_error                 error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:45:48.492457Z [info     ] planner_node_start             kind=crash_loop resource=nginx-deployment-abc123
+2026-03-30T05:45:48.495535Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:45:48.496317Z [info     ] mcp_session_closed            
+2026-03-30T05:45:48.496454Z [info     ] observe_cycle_done             anomalies=0 dispatched=0
+2026-03-30T05:45:48.688009Z [error    ] planner_fallback               error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:45:48.689669Z [info     ] executor_node_step             destructive=False dry_run=False step_id=step_1 tool=describe_pod
+2026-03-30T05:45:49.231530Z [info     ] mcp_session_started           
+2026-03-30T05:45:49.231705Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=describe_pod
+2026-03-30T05:46:18.505227Z [info     ] observe_cycle_start           
+2026-03-30T05:46:19.032341Z [info     ] mcp_session_started           
+2026-03-30T05:46:19.032475Z [info     ] mcp_tool_call                  args={} tool=list_all_pods
+2026-03-30T05:46:19.244500Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:46:19.255906Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:46:19.256072Z [info     ] mcp_session_closed            
+2026-03-30T05:46:19.256162Z [error    ] executor_step_failed           error= step_id=step_1
+2026-03-30T05:46:19.257416Z [info     ] verifier_node_start            resource=nginx-deployment-abc123
+2026-03-30T05:46:19.781894Z [info     ] mcp_session_started           
+2026-03-30T05:46:19.782036Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+2026-03-30T05:46:49.036029Z [info     ] mcp_tool_call                  args={'namespace': 'default'} tool=get_pod_status
+2026-03-30T05:46:49.784441Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:46:49.814128Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:46:49.814317Z [info     ] mcp_session_closed            
+2026-03-30T05:46:49.814386Z [warning  ] verifier_poll_failed           attempt=1 error=
+2026-03-30T05:46:49.814483Z [info     ] verifier_backoff               wait_seconds=20
+2026-03-30T05:47:10.378864Z [info     ] mcp_session_started           
+2026-03-30T05:47:10.379030Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+2026-03-30T05:47:19.039661Z [warning  ] observe_pod_scan_failed        error= namespace=default
+2026-03-30T05:47:19.039865Z [info     ] mcp_tool_call                  args={'namespace': 'kube-system'} tool=get_pod_status
+2026-03-30T05:47:40.382876Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:47:40.412068Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:47:40.412216Z [info     ] mcp_session_closed            
+2026-03-30T05:47:40.412296Z [warning  ] verifier_poll_failed           attempt=2 error=
+2026-03-30T05:47:40.412408Z [info     ] verifier_backoff               wait_seconds=20
+2026-03-30T05:47:49.045898Z [warning  ] observe_pod_scan_failed        error= namespace=kube-system
+2026-03-30T05:47:49.107691Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:47:49.108077Z [info     ] mcp_session_closed            
+2026-03-30T05:47:49.108252Z [info     ] observe_cycle_done             anomalies=0 dispatched=0
+2026-03-30T05:48:01.026101Z [info     ] mcp_session_started           
+2026-03-30T05:48:01.026251Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+2026-03-30T05:48:19.112389Z [info     ] observe_cycle_start           
+2026-03-30T05:48:19.790754Z [info     ] mcp_session_started           
+2026-03-30T05:48:19.790922Z [info     ] mcp_tool_call                  args={} tool=list_all_pods
+2026-03-30T05:48:31.027397Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:48:31.046977Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:48:31.047169Z [info     ] mcp_session_closed            
+2026-03-30T05:48:31.047274Z [warning  ] verifier_poll_failed           attempt=3 error=
+2026-03-30T05:48:31.277622Z [error    ] verifier_error                 error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:48:31.280755Z [info     ] planner_node_start             kind=crash_loop resource=nginx-deployment-abc123
+2026-03-30T05:48:31.492405Z [error    ] planner_fallback               error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:48:31.494079Z [info     ] executor_node_step             destructive=False dry_run=False step_id=step_1 tool=describe_pod
+2026-03-30T05:48:32.108750Z [info     ] mcp_session_started           
+2026-03-30T05:48:32.108918Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=describe_pod
+2026-03-30T05:48:49.794766Z [info     ] mcp_tool_call                  args={'namespace': 'default'} tool=get_pod_status
+2026-03-30T05:49:02.112093Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:49:02.141952Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:49:02.142168Z [info     ] mcp_session_closed            
+2026-03-30T05:49:02.142250Z [error    ] executor_step_failed           error= step_id=step_1
+2026-03-30T05:49:02.143387Z [info     ] verifier_node_start            resource=nginx-deployment-abc123
+2026-03-30T05:49:02.739682Z [info     ] mcp_session_started           
+2026-03-30T05:49:02.739779Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+2026-03-30T05:49:19.808390Z [warning  ] observe_pod_scan_failed        error= namespace=default
+2026-03-30T05:49:19.808617Z [info     ] mcp_tool_call                  args={'namespace': 'kube-system'} tool=get_pod_status
+2026-03-30T05:49:32.743076Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:49:32.772153Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:49:32.772399Z [info     ] mcp_session_closed            
+2026-03-30T05:49:32.772499Z [warning  ] verifier_poll_failed           attempt=1 error=
+2026-03-30T05:49:32.772650Z [info     ] verifier_backoff               wait_seconds=20
+2026-03-30T05:49:49.809665Z [warning  ] observe_pod_scan_failed        error= namespace=kube-system
+2026-03-30T05:49:49.874223Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:49:49.874620Z [info     ] mcp_session_closed            
+2026-03-30T05:49:49.874752Z [info     ] observe_cycle_done             anomalies=0 dispatched=0
+2026-03-30T05:49:53.389593Z [info     ] mcp_session_started           
+2026-03-30T05:49:53.389776Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+2026-03-30T05:50:19.884030Z [info     ] observe_cycle_start           
+2026-03-30T05:50:20.435925Z [info     ] mcp_session_started           
+2026-03-30T05:50:20.436063Z [info     ] mcp_tool_call                  args={} tool=list_all_pods
+2026-03-30T05:50:23.393054Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:50:23.422604Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:50:23.422810Z [info     ] mcp_session_closed            
+2026-03-30T05:50:23.422926Z [warning  ] verifier_poll_failed           attempt=2 error=
+2026-03-30T05:50:23.423075Z [info     ] verifier_backoff               wait_seconds=20
+2026-03-30T05:50:43.967517Z [info     ] mcp_session_started           
+2026-03-30T05:50:43.967657Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+2026-03-30T05:50:50.437929Z [info     ] mcp_tool_call                  args={'namespace': 'default'} tool=get_pod_status
+2026-03-30T05:51:13.970496Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:51:13.999994Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:51:14.000152Z [info     ] mcp_session_closed            
+2026-03-30T05:51:14.000227Z [warning  ] verifier_poll_failed           attempt=3 error=
+2026-03-30T05:51:14.195112Z [error    ] verifier_error                 error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:51:14.196342Z [info     ] explainer_node_start          
+2026-03-30T05:51:14.431883Z [error    ] explainer_llm_error            error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:51:14.760144Z [error    ] slack_post_error               error="The request to the Slack API failed. (url: https://slack.com/api/chat.postMessage, status: 200)\nThe server responded with: {'ok': False, 'error': 'invalid_auth'}"
+2026-03-30T05:51:15.035166Z [error    ] slack_post_error               error="The request to the Slack API failed. (url: https://slack.com/api/chat.postMessage, status: 200)\nThe server responded with: {'ok': False, 'error': 'invalid_auth'}"
+2026-03-30T05:51:15.036421Z [info     ] audit_log_written              path=audit_log.json total_entries=1
+2026-03-30T05:51:15.036603Z [info     ] explainer_node_done            resolved=False
+2026-03-30T05:51:15.037469Z [info     ] agent_run_complete             resolved=False thread_id=test-d00f56ca
+2026-03-30T05:51:20.452455Z [warning  ] observe_pod_scan_failed        error= namespace=default
+2026-03-30T05:51:20.452709Z [info     ] mcp_tool_call                  args={'namespace': 'kube-system'} tool=get_pod_status
+2026-03-30T05:51:50.455378Z [warning  ] observe_pod_scan_failed        error= namespace=kube-system
+2026-03-30T05:51:50.503687Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:51:50.504224Z [info     ] mcp_session_closed            
+2026-03-30T05:51:50.504332Z [info     ] observe_cycle_done             anomalies=0 dispatched=0
+2026-03-30T05:52:20.517084Z [info     ] observe_cycle_start           
+2026-03-30T05:52:21.110690Z [info     ] mcp_session_started           
+2026-03-30T05:52:21.110810Z [info     ] mcp_tool_call                  args={} tool=list_all_pods
+INFO:     117.250.161.222:0 - "GET /health HTTP/1.1" 200 OK
+2026-03-30T05:52:51.113647Z [info     ] mcp_tool_call                  args={'namespace': 'default'} tool=get_pod_status
+2026-03-30T05:53:21.118731Z [warning  ] observe_pod_scan_failed        error= namespace=default
+2026-03-30T05:53:21.118950Z [info     ] mcp_tool_call                  args={'namespace': 'kube-system'} tool=get_pod_status
+2026-03-30T05:53:51.121461Z [warning  ] observe_pod_scan_failed        error= namespace=kube-system
+2026-03-30T05:53:51.184208Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:53:51.184476Z [info     ] mcp_session_closed            
+2026-03-30T05:53:51.184541Z [info     ] observe_cycle_done             anomalies=0 dispatched=0
+2026-03-30T05:54:21.190402Z [info     ] observe_cycle_start           
+INFO:     127.0.0.1:50559 - "GET /health HTTP/1.1" 200 OK
+2026-03-30T05:54:21.815281Z [info     ] mcp_session_started           
+2026-03-30T05:54:21.815418Z [info     ] mcp_tool_call                  args={} tool=list_all_pods
+INFO:     127.0.0.1:50564 - "POST /dev/test-alert HTTP/1.1" 200 OK
+2026-03-30T05:54:21.924993Z [info     ] agent_run_start                thread_id=test-c3c85f01
+2026-03-30T05:54:21.926570Z [info     ] classifier_node_start          alert=KubePodCrashLooping
+2026-03-30T05:54:22.110352Z [error    ] classifier_llm_error           error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:54:22.111620Z [info     ] diagnose_node_start            kind=crash_loop resource=nginx-deployment-abc123
+2026-03-30T05:54:22.656799Z [info     ] mcp_session_started           
+2026-03-30T05:54:22.656970Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'field_selector': 'involvedObject.name=nginx-deployment-abc123'} tool=get_events
+INFO:     127.0.0.1:62426 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+2026-03-30T05:54:30.666636Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=describe_pod
+INFO:     127.0.0.1:62431 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62436 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+2026-03-30T05:54:38.671646Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123', 'tail_lines': 80} tool=get_pod_logs
+INFO:     127.0.0.1:54418 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+2026-03-30T05:54:44.683291Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123', 'tail_lines': 50, 'previous': True} tool=get_pod_logs
+INFO:     127.0.0.1:54422 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+2026-03-30T05:54:50.781938Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:54:50.782274Z [info     ] mcp_session_closed            
+2026-03-30T05:54:50.972690Z [error    ] diagnose_llm_error             error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:54:50.972908Z [info     ] diagnose_node_done             diagnosis_len=280
+2026-03-30T05:54:50.973641Z [info     ] planner_node_start             kind=crash_loop resource=nginx-deployment-abc123
+2026-03-30T05:54:51.156217Z [error    ] planner_fallback               error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:54:51.158056Z [info     ] executor_node_step             destructive=False dry_run=False step_id=step_1 tool=describe_pod
+2026-03-30T05:54:51.702913Z [info     ] mcp_session_started           
+2026-03-30T05:54:51.703053Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=describe_pod
+2026-03-30T05:54:51.817384Z [info     ] mcp_tool_call                  args={'namespace': 'default'} tool=get_pod_status
+INFO:     127.0.0.1:53432 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53435 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54362 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54365 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54367 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54371 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+2026-03-30T05:55:21.704364Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:55:21.734341Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:55:21.734545Z [info     ] mcp_session_closed            
+2026-03-30T05:55:21.734686Z [error    ] executor_step_failed           error= step_id=step_1
+2026-03-30T05:55:21.735950Z [info     ] verifier_node_start            resource=nginx-deployment-abc123
+2026-03-30T05:55:21.832855Z [warning  ] observe_pod_scan_failed        error= namespace=default
+2026-03-30T05:55:21.833352Z [info     ] mcp_tool_call                  args={'namespace': 'kube-system'} tool=get_pod_status
+2026-03-30T05:55:22.295202Z [info     ] mcp_session_started           
+2026-03-30T05:55:22.295350Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+INFO:     127.0.0.1:54375 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54378 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54382 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54384 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52737 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52739 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+2026-03-30T05:55:51.848383Z [warning  ] observe_pod_scan_failed        error= namespace=kube-system
+2026-03-30T05:55:51.877908Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:55:51.878244Z [info     ] mcp_session_closed            
+2026-03-30T05:55:51.878343Z [info     ] observe_cycle_done             anomalies=0 dispatched=0
+2026-03-30T05:55:52.298679Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:55:52.316561Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:55:52.316746Z [info     ] mcp_session_closed            
+2026-03-30T05:55:52.316858Z [warning  ] verifier_poll_failed           attempt=1 error=
+2026-03-30T05:55:52.316963Z [info     ] verifier_backoff               wait_seconds=20
+INFO:     127.0.0.1:52741 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52743 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52745 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52747 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+2026-03-30T05:56:12.877654Z [info     ] mcp_session_started           
+2026-03-30T05:56:12.877798Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+INFO:     127.0.0.1:52751 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+2026-03-30T05:56:21.882062Z [info     ] observe_cycle_start           
+2026-03-30T05:56:22.442089Z [info     ] mcp_session_started           
+2026-03-30T05:56:22.442199Z [info     ] mcp_tool_call                  args={} tool=list_all_pods
+INFO:     127.0.0.1:52755 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60372 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+2026-03-30T05:56:42.891352Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:56:42.903776Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:56:42.903943Z [info     ] mcp_session_closed            
+2026-03-30T05:56:42.904019Z [warning  ] verifier_poll_failed           attempt=2 error=
+2026-03-30T05:56:42.904117Z [info     ] verifier_backoff               wait_seconds=20
+2026-03-30T05:56:52.456651Z [info     ] mcp_tool_call                  args={'namespace': 'default'} tool=get_pod_status
+INFO:     127.0.0.1:52649 - "GET /incidents/test-c3c85f01 HTTP/1.1" 200 OK
+2026-03-30T05:57:03.470662Z [info     ] mcp_session_started           
+2026-03-30T05:57:03.470813Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+2026-03-30T05:57:22.463838Z [warning  ] observe_pod_scan_failed        error= namespace=default
+2026-03-30T05:57:22.463992Z [info     ] mcp_tool_call                  args={'namespace': 'kube-system'} tool=get_pod_status
+2026-03-30T05:57:33.478062Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:57:33.489432Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:57:33.489584Z [info     ] mcp_session_closed            
+2026-03-30T05:57:33.489644Z [warning  ] verifier_poll_failed           attempt=3 error=
+2026-03-30T05:57:33.690802Z [error    ] verifier_error                 error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:57:33.692252Z [info     ] planner_node_start             kind=crash_loop resource=nginx-deployment-abc123
+2026-03-30T05:57:33.896703Z [error    ] planner_fallback               error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:57:33.897903Z [info     ] executor_node_step             destructive=False dry_run=False step_id=step_1 tool=describe_pod
+2026-03-30T05:57:34.420563Z [info     ] mcp_session_started           
+2026-03-30T05:57:34.420723Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=describe_pod
+2026-03-30T05:57:52.475765Z [warning  ] observe_pod_scan_failed        error= namespace=kube-system
+2026-03-30T05:57:52.504807Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:57:52.505140Z [info     ] mcp_session_closed            
+2026-03-30T05:57:52.505246Z [info     ] observe_cycle_done             anomalies=0 dispatched=0
+2026-03-30T05:58:04.424979Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:58:04.453849Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:58:04.453992Z [info     ] mcp_session_closed            
+2026-03-30T05:58:04.454060Z [error    ] executor_step_failed           error= step_id=step_1
+2026-03-30T05:58:04.455174Z [info     ] verifier_node_start            resource=nginx-deployment-abc123
+2026-03-30T05:58:04.968270Z [info     ] mcp_session_started           
+2026-03-30T05:58:04.968417Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+2026-03-30T05:58:22.512380Z [info     ] observe_cycle_start           
+2026-03-30T05:58:23.030498Z [info     ] mcp_session_started           
+2026-03-30T05:58:23.030635Z [info     ] mcp_tool_call                  args={} tool=list_all_pods
+2026-03-30T05:58:34.984601Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:58:34.996386Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:58:34.996599Z [info     ] mcp_session_closed            
+2026-03-30T05:58:34.996697Z [warning  ] verifier_poll_failed           attempt=1 error=
+2026-03-30T05:58:34.996834Z [info     ] verifier_backoff               wait_seconds=20
+2026-03-30T05:58:53.033093Z [info     ] mcp_tool_call                  args={'namespace': 'default'} tool=get_pod_status
+2026-03-30T05:58:55.526234Z [info     ] mcp_session_started           
+2026-03-30T05:58:55.526375Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+INFO:     127.0.0.1:64156 - "POST /dev/test-alert HTTP/1.1" 200 OK
+2026-03-30T05:59:17.724614Z [info     ] agent_run_start                thread_id=test-19e80ce7
+2026-03-30T05:59:17.725990Z [info     ] classifier_node_start          alert=KubePodCrashLooping
+2026-03-30T05:59:17.920525Z [error    ] classifier_llm_error           error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:59:17.921935Z [info     ] diagnose_node_start            kind=crash_loop resource=nginx-deployment-abc123
+2026-03-30T05:59:18.471012Z [info     ] mcp_session_started           
+2026-03-30T05:59:18.471174Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'field_selector': 'involvedObject.name=nginx-deployment-abc123'} tool=get_events
+INFO:     127.0.0.1:64162 - "GET /incidents/test-19e80ce7 HTTP/1.1" 200 OK
+2026-03-30T05:59:23.036272Z [warning  ] observe_pod_scan_failed        error= namespace=default
+2026-03-30T05:59:23.036495Z [info     ] mcp_tool_call                  args={'namespace': 'kube-system'} tool=get_pod_status
+2026-03-30T05:59:25.535109Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:59:25.547881Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:59:25.548065Z [info     ] mcp_session_closed            
+2026-03-30T05:59:25.548137Z [warning  ] verifier_poll_failed           attempt=2 error=
+2026-03-30T05:59:25.548232Z [info     ] verifier_backoff               wait_seconds=20
+2026-03-30T05:59:26.473816Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=describe_pod
+INFO:     127.0.0.1:64165 - "GET /incidents/test-19e80ce7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64169 - "GET /incidents/test-19e80ce7 HTTP/1.1" 200 OK
+2026-03-30T05:59:34.486698Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123', 'tail_lines': 80} tool=get_pod_logs
+INFO:     127.0.0.1:64172 - "GET /incidents/test-19e80ce7 HTTP/1.1" 200 OK
+2026-03-30T05:59:40.489647Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123', 'tail_lines': 50, 'previous': True} tool=get_pod_logs
+INFO:     127.0.0.1:64175 - "GET /incidents/test-19e80ce7 HTTP/1.1" 200 OK
+2026-03-30T05:59:46.080318Z [info     ] mcp_session_started           
+2026-03-30T05:59:46.080494Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+2026-03-30T05:59:46.589161Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:59:46.589557Z [info     ] mcp_session_closed            
+2026-03-30T05:59:46.785380Z [error    ] diagnose_llm_error             error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:59:46.785594Z [info     ] diagnose_node_done             diagnosis_len=280
+2026-03-30T05:59:46.786300Z [info     ] planner_node_start             kind=crash_loop resource=nginx-deployment-abc123
+2026-03-30T05:59:47.074966Z [error    ] planner_fallback               error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T05:59:47.076199Z [info     ] executor_node_step             destructive=False dry_run=False step_id=step_1 tool=describe_pod
+2026-03-30T05:59:47.595077Z [info     ] mcp_session_started           
+2026-03-30T05:59:47.595248Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=describe_pod
+INFO:     127.0.0.1:64184 - "GET /incidents/test-19e80ce7 HTTP/1.1" 200 OK
+2026-03-30T05:59:53.045600Z [warning  ] observe_pod_scan_failed        error= namespace=kube-system
+2026-03-30T05:59:53.106102Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T05:59:53.106448Z [info     ] mcp_session_closed            
+2026-03-30T05:59:53.106559Z [info     ] observe_cycle_done             anomalies=0 dispatched=0
+INFO:     127.0.0.1:64186 - "GET /incidents/test-19e80ce7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64188 - "GET /incidents/test-19e80ce7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62288 - "GET /incidents/test-19e80ce7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62291 - "GET /incidents/test-19e80ce7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62293 - "GET /incidents/test-19e80ce7 HTTP/1.1" 200 OK
+2026-03-30T06:00:16.091350Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T06:00:16.103178Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T06:00:16.103369Z [info     ] mcp_session_closed            
+2026-03-30T06:00:16.103470Z [warning  ] verifier_poll_failed           attempt=3 error=
+2026-03-30T06:00:16.292500Z [error    ] verifier_error                 error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T06:00:16.293602Z [info     ] planner_node_start             kind=crash_loop resource=nginx-deployment-abc123
+2026-03-30T06:00:16.483186Z [error    ] planner_fallback               error="Error calling model 'gemini-1.5-flash-latest' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+2026-03-30T06:00:16.484366Z [info     ] executor_node_step             destructive=False dry_run=False step_id=step_1 tool=describe_pod
+2026-03-30T06:00:17.007679Z [info     ] mcp_session_started           
+2026-03-30T06:00:17.007836Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=describe_pod
+2026-03-30T06:00:17.604499Z [warning  ] mcp_session_close_error        error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T06:00:17.617286Z [warning  ] mcp_stdio_close_error          error='unhandled errors in a TaskGroup (1 sub-exception)'
+2026-03-30T06:00:17.617429Z [info     ] mcp_session_closed            
+2026-03-30T06:00:17.617486Z [error    ] executor_step_failed           error= step_id=step_1
+2026-03-30T06:00:17.618619Z [info     ] verifier_node_start            resource=nginx-deployment-abc123
+2026-03-30T06:00:18.142409Z [info     ] mcp_session_started           
+2026-03-30T06:00:18.142553Z [info     ] mcp_tool_call                  args={'namespace': 'default', 'pod_name': 'nginx-deployment-abc123'} tool=get_pod_status
+INFO:     127.0.0.1:62302 - "GET /incidents/test-19e80ce7 HTTP/1.1" 200 OK
+2026-03-30T06:00:23.109902Z [info     ] observe_cycle_start           
+2026-03-30T06:00:23.645699Z [info     ] mcp_session_started           
+2026-03-30T06:00:23.645794Z [info     ] mcp_tool_call                  args={} tool=list_all_pods
+INFO:     127.0.0.1:62313 - "GET /incidents/test-19e80ce7 HTTP/1.1" 200 OK
+INFO:     Shutting down
